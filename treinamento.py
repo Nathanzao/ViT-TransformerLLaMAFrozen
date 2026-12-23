@@ -187,7 +187,7 @@ def analisar(v1, base):
     eixos[0, 0].legend()
     plt.tight_layout(); plt.savefig(base / 'grafico_gsnr_por_bloco.png', dpi=150); plt.close()
 
-    # GSNR médio do treino inteiro (formula 7) e a diferença pro ViT puro (parecido com a Figura 3)
+    # GSNR médio do treino inteiro (formula no bai tb) e a diferença pro ViT puro (parecido com a Figura 3)
     gsnr_medio = metricas[metricas.epoca > 0].groupby(['bloco', 'frente'])['gsnr'].mean().unstack()
     gsnr_medio.to_csv(base / 'tabela_gsnr_por_bloco.csv')
     if 'baseline' in gsnr_medio and len(gsnr_medio.columns) > 1:
