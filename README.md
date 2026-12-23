@@ -22,16 +22,7 @@ All setups start from ImageNet pretrained weights and train for 30 epochs.
 - Mutual-KNN similarity before and after the LLaMA block
 - Inference parameters, throughput, training time and memory
 
-## Usage
-
-    python V1.py --baixar        # download weights and dataset
-    python V1.py --teste_rapido  # quick sanity check
-    python V1.py                 # train all setups and analyze
-
-A GPU is required for training. LLaMA weights are not included in this repository
-and are subject to their own license.
-
-## References
+# References
 
 - **Architecture:** [ziqipang/LM4VisualEncoding](https://github.com/ziqipang/LM4VisualEncoding), the official repository linked in Pang et al.'s paper.
 - **Mutual-KNN:** [minyoungg/platonic-rep](https://github.com/minyoungg/platonic-rep)
