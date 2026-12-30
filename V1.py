@@ -26,6 +26,7 @@ from torch.utils.data import DataLoader # vamos usar para entregar imagens em lo
     #shuffle = True # vamos embaralhar as imagens antes de entregar
 from torchvision import datasets, transforms # datasets = vamos usar para carregar datasets de imagens. transforms = vamos usar para transformar as imagens, por exemplo: redimensionar, normalizar, etc
 from torch.utils.data import Subset # vamos usar para criar subconjuntos de dados. Por exemplo, criar um conjunto de treino e um conjunto de teste a partir do mesmo dataset
+import torch.nn.functional as F
 import timm # é um biblioteca com Vision Transformers pré-treinados. Vamos usar para obter o DeiT-S/16
 import gc #vamos usar o garbage collector para liberar memória da GPU
 
@@ -329,8 +330,7 @@ def avaliar(modelo, loader):
     total, acertos1, acertos5, soma_loss = 0, 0, 0, 0.0
     for x, y in loader:
         x, y = x.to(DEVICE), y.to(DEVICE)
-        with precisao_mista():
-            saida = modelo(x)
+        saida = modelo(x)
         if isinstance(saida, tuple): # nosso modelo devolve (principal, auxiliar), o ViT do timm não
             saida = saida[0]
         soma_loss += F.cross_entropy(saida.float(), y, reduction='sum').item()
@@ -348,8 +348,7 @@ def imagens_por_segundo(modelo):
         if i == 5: # as primeiras são mais lentas, não conto
             if DEVICE.type == 'cuda': torch.cuda.synchronize()
             inicio = time.time()
-        with precisao_mista():
-            modelo(x)
+        modelo(x)
     if DEVICE.type == 'cuda': torch.cuda.synchronize()
     return 20 * BATCH_SIZE / (time.time() - inicio)
 
