@@ -36,4 +36,12 @@ complete the missing parts based on what I had already written. These are in
 I have reviewed it and already know I will need to change a few things, but it
 is good enough for a first run on the cluster.
 
+## Cluster Environment
+
+**Important:** Installing dependencies directly with `pip` is not supported in the cluster environment used for this project. The cluster restricts package installation through the system Python environment, so running `pip install -r requirements.txt` may fail due to permission restrictions or externally managed environment policies.
+
+Dependencies must be installed or made available through an isolated Python environment or the cluster's supported package management system.
+
+This limitation is particularly relevant because the experiments are intended to run on the university's GPU cluster.
+
 **Status:** work in progress, no results yet.
