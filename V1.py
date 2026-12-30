@@ -227,6 +227,7 @@ class BlocoLlama(nn.Module):
         x = x + self.mlp(self.post_attention_layernorm(x)) # Repete o padrão: normaliza o novo x, passa pela MLP e soma com x novamente
         return x
 
+#pra q caralhos to usando esse "revision"?
 def arquivo_llama(nome): # baixa do huggingface
     from huggingface_hub import hf_hub_download
     return hf_hub_download(LLAMA_SOURCE, nome, revision=LLAMA_REVISION)
